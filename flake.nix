@@ -31,10 +31,6 @@
     nixpkgs-2405.url = "github:NixOS/nixpkgs/nixos-24.05"; # nix-on-droid
 
     # home-manager
-    home-manager-2605 = {
-      url = "github:nix-community/home-manager/release-26.05";
-      inputs.nixpkgs.follows = "nixpkgs-2605";
-    };
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -192,7 +188,6 @@
       nixpkgs-2411,
       nixpkgs-2405,
       home-manager,
-      home-manager-2605,
       plasma-manager,
       darwin-2605,
       darwin-2511,
@@ -343,7 +338,7 @@
             nixcursor.darwinModules.default
             sops-nix.darwinModules.sops
 
-            home-manager-2605.darwinModules.home-manager
+            home-manager.darwinModules.home-manager
             {
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;

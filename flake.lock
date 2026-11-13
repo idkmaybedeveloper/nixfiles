@@ -493,36 +493,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1788651960,
-        "narHash": "sha256-v9wJd32eZ2bvhBzVOd7TIjLQd011P7nwOhjKtWlci5I=",
+        "lastModified": 1794278858,
+        "narHash": "sha256-rkrJwLgLSHBnXfgoSKIDa+2LLGdTqynsV3GAxOTGhUU=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "2c0350c759688177331b8f5242311fae8877bdb3",
+        "rev": "82ce401aa350502897c3f2e85f384d61cd3b0b6d",
         "type": "github"
       },
       "original": {
         "owner": "nix-community",
-        "repo": "home-manager",
-        "type": "github"
-      }
-    },
-    "home-manager-2605": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs-2605"
-        ]
-      },
-      "locked": {
-        "lastModified": 1792274446,
-        "narHash": "sha256-AM1HmBeDnB2B3dSiXuCYeu7Me+lHNpz/P39lVxGJBuQ=",
-        "owner": "nix-community",
-        "repo": "home-manager",
-        "rev": "ab3823b4b24c0c3ca984c1f3ee577fd6d667424c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-community",
-        "ref": "release-26.05",
         "repo": "home-manager",
         "type": "github"
       }
@@ -1583,7 +1562,6 @@
         "helium": "helium",
         "helium-linux": "helium-linux",
         "home-manager": "home-manager",
-        "home-manager-2605": "home-manager-2605",
         "homebrew-FelixKratz": "homebrew-FelixKratz",
         "homebrew-blacktop": "homebrew-blacktop",
         "homebrew-cask": "homebrew-cask",

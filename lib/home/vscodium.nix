@@ -18,6 +18,7 @@ in
   programs.vscodium = {
     enable = true;
     profiles.default = {
+      mutableUserSettings = true;
       extensions = [
         open-vsx.peterj.proto
         marketplace.ms-dotnettools.vscode-dotnet-runtime
