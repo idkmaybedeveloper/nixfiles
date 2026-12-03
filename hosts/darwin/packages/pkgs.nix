@@ -41,7 +41,7 @@ let
     cp ${
       pkgs.fetchurl {
         url = "https://storage.googleapis.com/git-repo-downloads/repo";
-        sha256 = "1r93a6k6v35wfz6hdadnln3w7pjas3mxcrllz45fmdh5awrgdlkf";
+        sha256 = "BfVx3q/W7W2g0g+nB93imqViTb81VT1pekDb3UyNF4o=";
       }
     } $out/bin/repo
     chmod +x $out/bin/repo
@@ -50,8 +50,8 @@ let
   desktopAppPatches = pkgs.fetchFromGitHub {
     owner = "desktop-app";
     repo = "patches";
-    rev = "fe957833b84525e634a8d776a7f834ed536d9a21";
-    hash = "sha256-doO5PoIh+POUuVTJfg3gmTmPg16HUJ+aR6OMxn/frPY=";
+    rev = "9aadc4e648f775d2045b648623358f8903418f87";
+    hash = "sha256-Kcpx5dWnLy/dr5QGkRwkBuwy2FKyZhfiNSws8s3t9o4=";
   };
 
   withDesktopAppPatches =
@@ -61,15 +61,34 @@ let
       names = lib.sort lib.lessThan (
         lib.attrNames (lib.filterAttrs (name: _: lib.hasSuffix ".patch" name) (builtins.readDir patchDir))
       );
+      # 6.11.3 win patch refresh added context from a different qt source tree. 
+      # these 4 patches have equivalent code changes in the 6.11.2 series,
+      # with context that matches the qt 6.11.3 release tarball used by nixpkgs
+      qtbasePatchesFrom6112 = [
+        "0007-reset-current-context-on-error.patch"
+        "0031-optimize-macos-rhi-metal-render.patch"
+        "0067-retry-incomplete-rhi-widget-and-compositor-resources.patch"
+        "0068-retry-qt-widgets-rhi-recovery-with-backoff.patch"
+      ];
     in
     {
       nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.buildPackages.git ];
       postPatch =
         (old.postPatch or "")
-        + lib.concatMapStrings (name: ''
-          echo "applying desktop-app patch ${name}"
-          git apply -p1 ${patchDir}/${name}
-        '') names;
+        + lib.concatMapStrings (
+          name:
+          let
+            sourceDir =
+              if dir == "qtbase_6.11.3" && builtins.elem name qtbasePatchesFrom6112 then
+                "${desktopAppPatches}/qtbase_6.11.2"
+              else
+                patchDir;
+          in
+          ''
+            echo "applying desktop-app patch ${name}"
+            git apply -p1 ${sourceDir}/${name}
+          ''
+        ) names;
     };
 
   pkgsTdesktopQt = import pkgs.path {
