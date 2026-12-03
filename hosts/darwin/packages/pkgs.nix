@@ -340,6 +340,7 @@ in
     maturin
     #helium # bye helium hello gay sex (zen)
     picotool
+    poppler-utils
   ];
 
   home.file.".android-sdk".source = "${android.androidsdk}/libexec/android-sdk";
