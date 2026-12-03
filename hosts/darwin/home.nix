@@ -62,12 +62,6 @@
           };
         };
       };
-
-      presets.catppuccin = {
-        enable = true;
-        flavor = "Mocha";
-        accent = "Mauve";
-      };
     };
   };
 }
