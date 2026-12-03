@@ -107,6 +107,7 @@ in
           "vs-kubernetes.crd-code-completion" = "enabled";
         };
         "explorer.confirmDelete" = false;
+        "workbench.sideBar.location" = "right";
       };
     };
   };
