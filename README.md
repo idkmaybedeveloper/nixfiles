@@ -12,8 +12,8 @@ its own nixpkgs) but welp, it works :3
 | `macvm` (darwin) | x86 macos vm, also hydra runner | 25.11 |
 | `macmini` | mac mini server | unstable |
 | `nixvm` | linux vm | 25.11 |
-| `playground1` | hostkey vds, runs a pile of services | 25.11 |
-| `playground2` | hostkey vds, minecraft mostly | 25.11 |
+| `playground1` | hostkey vds, runs a pile of services | unstable |
+| `playground2` | hostkey vds, minecraft mostly | unstable |
 | `puppy` | vds, serves a lil website (srvos server profile) | 26.05 |
 | `eva01` | thinkpad x230, secondary laptop | unstable |
 | `alphys` | surface laptop 3 (linux-surface kernel, disko) | unstable |

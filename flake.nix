@@ -22,11 +22,11 @@
 
   inputs = {
     # NOTE: per-host nixpkgs, my favourite nixpkgs versions zoo
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable"; # macmini, x230 (eva01)
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable"; # macmini, playground1, playground2, x230 (eva01)
     nixpkgs-2605.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin"; # darwin (m68k)
     # same release as the -darwin branch above, just the nixos-tested cut
     nixpkgs-2605-linux.url = "github:NixOS/nixpkgs/nixos-26.05"; # puppy
-    nixpkgs-2511.url = "github:NixOS/nixpkgs/nixos-25.11"; # nixvm, playground1, playground2
+    nixpkgs-2511.url = "github:NixOS/nixpkgs/nixos-25.11"; # nixvm
     nixpkgs-2411.url = "github:NixOS/nixpkgs/nixos-24.11"; # nixvm (macvm)
     nixpkgs-2405.url = "github:NixOS/nixpkgs/nixos-24.05"; # nix-on-droid
 
@@ -439,8 +439,8 @@
 
         # playground1
         playground1 = mkNixosSystem {
-          nixpkgs = nixpkgs-2511;
-          pkgs = mkPkgs nixpkgs-2511 "x86_64-linux" { };
+          inherit nixpkgs;
+          pkgs = mkPkgs nixpkgs "x86_64-linux" { };
           specialArgs = { inherit cursed-ping attic; };
           modules = [
             ./hosts/playground1/configuration.nix
@@ -450,7 +450,7 @@
 
         # playground2
         playground2 = mkNixosSystem {
-          nixpkgs = nixpkgs-2511;
+          inherit nixpkgs;
           specialArgs = { inherit cursed-ping nix-minecraft; };
           modules = [
             ./hosts/playground2/configuration.nix
