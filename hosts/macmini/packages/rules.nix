@@ -6,7 +6,7 @@
 
   nix.settings = {
     substituters = [
-      "https://cache.wejust.rest/labs"
+      #"https://cache.wejust.rest/labs" died bcuz yesss
       "https://cache.nixos.org"
     ];
     trusted-public-keys = [
